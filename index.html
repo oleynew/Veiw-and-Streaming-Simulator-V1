@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Veiw Streaming Simulator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Noto+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <div class="ab ab1"></div><div class="ab ab2"></div><div class="ab ab3"></div>
+</div>
+
+<div class="page">
+
+<div class="topbar">
+    <nav class="lang-bar">
+      <button class="lang-btn active" data-lang="th">
+        <img src="https://emojipedia.org/_next/image?url=https%3A%2F%2Fis.zobj.net%2Fimage-server%2Fv1%2Fimages%3Fr%3DpCkRsgD5Z-in-vbrDmPRSAGvzGA2rWN1mKYXv178OFIClDrU7aNFz-KIjd0k_TXlFwXnLArYzXcsUlkHHxIjqq-UwC7mSLWWy3UNULUfdfgjjFHRSz3445IYEknlKJYnhcrtbqOVROZfufk7xU0QJktVsIeGW6jCWyYdf2r1zmOAkIEGBkpKgf9aDdf6InJ0ENEz-4B06ZLhIFmfkrXpaOrJpVl--hCSSTNjxDtIPAUJDL_BYoAmXKXeJ4s&w=256&q=75" class="lang-emoji">
+        ภาษาไทย
+      </button>
+      <button class="lang-btn" data-lang="lo">
+        <img src="https://emojipedia.org/_next/image?url=https%3A%2F%2Fis.zobj.net%2Fimage-server%2Fv1%2Fimages%3Fr%3D4jTfFyc2KhQNl-CuxQl_gYmT5atfgvrc1PKZFn_yz-zEYYy8mowm1Af4ntt4cXf9wW8wRCfCPj3XCo639LR-G76GNhg8Lgl5Uz7J6FZkfDxY4MPAx7LnsaDP7LylFHMyJs3PYtVAE0JsR2oPVMGLAAvfmBSw0sdX7lwmO85BZNwT8y9VC0VFz__Dbxp2svYRmKoa4etvftcEAY-CQnF0nifexejya-_rK1j10JfzaCVDn-7F5Jitmg6-BQk&w=256&q=75" class="lang-emoji">
+        ພາສາລາວ
+      </button>
+      <button class="lang-btn" data-lang="en">
+        <img src="https://emojipedia.org/_next/image?url=https%3A%2F%2Fis.zobj.net%2Fimage-server%2Fv1%2Fimages%3Fr%3DmsW6W4FS_fxytTr1aZqVIkeaQ63KaiPJPw2Z5GMm7YNJGskorjm3leHEi8hfuUeo-wfRfD8hWI1v_9xlPb7i-vL4qfODNxfx2Yxu6Mb1E71_M2bYCXYyy9sGemGc0jQUlu7xObOjcnAWYmh7seFEuzT0qBT1JiATB9FFgN6LyynbMuIh4yI-ZN_4f2GD1sP4GZDByTGv6YMgOH6tGg_WUD02iHAoL2ukflWTlDR7oA_dOAeLqXWLDaL_t1c&w=256&q=75" class="lang-emoji">
+        English
+      </button>
+    </nav>
+    
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnOpenSettings">
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2699_fe0f/512.webp" class="settings-emoji">
+        <span data-i18n="btn_settings">ตั้งค่า</span>
+      </button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-badge"><span class="bdot"></span><span data-i18n="badge">Stream Simulator</span></div>
+    <h1><span class="grad" data-i18n="h1a">Music Analytics</span><br><span data-i18n="h1b">จำลองยอดสตรีม</span></h1>
+    <p class="hero-sub" data-i18n="subtitle">ป้อนตัวเลขตั้งต้น YouTube ระบบจะจำลองยอดสตรีม 16 ช่วงเวลาใน 3 แพลตฟอร์ม</p>
+  </header>
+
+  <div class="input-card">
+    <div class="input-label" data-i18n="input_label">ตัวเลขตั้งต้น</div>
+    <div class="input-group">
+      <div class="input-wrap">
+        <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <input id="numInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-ph-i18n="input_placeholder">
+      </div>
+      <div class="btn-group">
+        <button class="btn-calc" id="btnCalc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+          <span data-i18n="btn_calc">คำนวณ</span>
+        </button>
+        <button class="btn-clear" id="btnClear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span data-i18n="btn_clear">ล้าง</span>
+        </button>
+      </div>
+    </div>
+    <div class="input-hint">
+      <span data-i18n="hint_pre">สูตร:</span>
+      <span class="hint-pill" id="lblFormulaPreview">Input × 4 × 12 × 2</span>
+      <span data-i18n="hint_suf">· Enter เพื่อคำนวณ</span>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="pcard yt">
+      <div class="pcard-top">
+        <div class="pcard-icon"><svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.516 0-9.387.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.503 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.387.508 9.387.508s7.517 0 9.387-.508a3.003 3.003 0 0 0 2.11-2.11c.503-1.87 1.402-11.837.503-11.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+        <span class="pcard-ratio">100%</span>
+      </div>
+      <div class="pcard-info"><div class="pcard-name">YouTube (Year 1)</div><div class="pcard-value" id="yt-total">—</div></div>
+    </div>
+    <div class="pcard sp">
+      <div class="pcard-top">
+        <div class="pcard-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.28c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.18-1.11-.66-.12-.48.18-.99.66-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.15 1.23zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg></div>
+        <span class="pcard-ratio" id="sp-ratio">—</span>
+      </div>
+      <div class="pcard-info"><div class="pcard-name">Spotify</div><div class="pcard-value" id="sp-total">—</div></div>
+    </div>
+    <div class="pcard am">
+      <div class="pcard-top">
+        <div class="pcard-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 14.5c0 .276-.224.5-.5.5h-1c-.276 0-.5-.224-.5-.5v-4c0-.276.224-.5.5-.5h1c.276 0 .5.224.5.5v4zm0-6c0 .276-.224.5-.5.5h-1c-.276 0-.5-.224-.5-.5v-1c0-.276.224-.5.5-.5h1c.276 0 .5.224.5.5v1z"/></svg></div>
+        <span class="pcard-ratio" id="am-ratio">—</span>
+      </div>
+      <div class="pcard-info"><div class="pcard-name">Apple Music</div><div class="pcard-value" id="am-total">—</div></div>
+    </div>
+  </div>
+
+  <div class="rev-header">
+    <div class="section-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="12" x2="12" y2="12.01"/><path d="M20.42 4.58a10 10 0 1 0-14.14 14.14 10 10 0 1 0 14.14-14.14z"/><path d="M12 8v8"/><path d="M9.5 10h5c1.5 0 1.5 2 0 2h-4c-1.5 0-1.5 2 0 2h5"/></svg>
+      <span data-i18n="revenue_label">รายได้โดยประมาณ (1 ปี)</span>
+    </div>
+    <div class="currency-tabs">
+      <button class="ctab active" data-cur="USD">USD</button>
+      <button class="ctab" data-cur="THB">THB</button>
+      <button class="ctab" data-cur="LAK">LAK</button>
+    </div>
+  </div>
+
+  <div class="rev-cards">
+    <div class="rcard yt">
+      <div class="rcard-top">
+        <div class="rcard-name">YouTube</div>
+        <div class="rcard-icon"><svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.516 0-9.387.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.503 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.387.508 9.387.508s7.517 0 9.387-.508a3.003 3.003 0 0 0 2.11-2.11c.503-1.87 1.402-11.837.503-11.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+      </div>
+      <div class="rcard-info">
+        <div class="rcard-value" id="yt-rev">—</div>
+        <div class="rcard-label" id="yt-rev-label">—</div>
+      </div>
+    </div>
+    <div class="rcard sp">
+      <div class="rcard-top">
+        <div class="rcard-name">Spotify</div>
+        <div class="rcard-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.28c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.18-1.11-.66-.12-.48.18-.99.66-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.15 1.23zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg></div>
+      </div>
+      <div class="rcard-info">
+        <div class="rcard-value" id="sp-rev">—</div>
+        <div class="rcard-label" id="sp-rev-label">—</div>
+      </div>
+    </div>
+    <div class="rcard am">
+      <div class="rcard-top">
+        <div class="rcard-name">Apple Music</div>
+        <div class="rcard-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 14.5c0 .276-.224.5-.5.5h-1c-.276 0-.5-.224-.5-.5v-4c0-.276.224-.5.5-.5h1c.276 0 .5.224.5.5v4zm0-6c0 .276-.224.5-.5.5h-1c-.276 0-.5-.224-.5-.5v-1c0-.276.224-.5.5-.5h1c.276 0 .5.224.5.5v1z"/></svg></div>
+      </div>
+      <div class="rcard-info">
+        <div class="rcard-value" id="am-rev">—</div>
+        <div class="rcard-label" id="am-rev-label">—</div>
+      </div>
+    </div>
+  </div>
+
+<div class="table-section-header">
+    <div class="section-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/></svg>
+      <span data-i18n="table_label">ตารางละเอียด</span>
+    </div>
+    <div class="view-tabs">
+      <button class="vtab active" data-view="views">
+        <img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/musical-notes_1f3b6.gif" class="tab-emoji">
+        <span data-i18n="tab_views">ยอดวิว</span>
+      </button>
+      
+      <button class="vtab" data-view="revenue">
+        <img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/money-with-wings_1f4b8.gif" class="tab-emoji">
+        <span data-i18n="tab_rev">รายได้</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head view-mode" id="tableHead">
+      <div class="th" data-i18n="col_time">ช่วงเวลา</div>
+      <div class="th yt">YouTube</div>
+      <div class="th sp">Spotify</div>
+      <div class="th am">Apple Music</div>
+    </div>
+    <div id="tableBody">
+      <div class="empty">
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <p data-i18n="empty_text">กรอกตัวเลขแล้วกด คำนวณ เพื่อเริ่มจำลอง</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note" data-i18n="footer_note">* ตัวเลขจำลองจากสถิติ ไม่ใช่ตัวเลขจริง มีการสุ่มในแต่ละรอบ</p>
+</div>
+
+<div class="panel-overlay" id="panelOverlay">
+  <div class="panel">
+    <div class="panel-drag"></div>
+    <div class="panel-header">
+      <div class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="settings_title">ตั้งค่า</span>
+      </div>
+      <button class="panel-close" id="btnCloseSettings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="pset-section">
+      <div class="pset-section-title" data-i18n="set_formula">สูตรคำนวณ YouTube</div>
+      <div class="formula-grid">
+        <div class="fml-item"><div class="fml-label" data-i18n="fml_m1">ตัวคูณที่ 1</div><input class="fml-input" id="fmlM1" type="number" min="1" step="0.1"></div>
+        <div class="fml-item"><div class="fml-label" data-i18n="fml_m2">ตัวคูณที่ 2</div><input class="fml-input" id="fmlM2" type="number" min="1" step="0.1"></div>
+        <div class="fml-item"><div class="fml-label" data-i18n="fml_m3">ตัวคูณที่ 3</div><input class="fml-input" id="fmlM3" type="number" min="1" step="0.1"></div>
+      </div>
+      <div class="formula-preview">
+        <span data-i18n="fml_preview_pre">ตัวอย่าง: 100,000 → YouTube 1 ปี =</span>
+        <span id="fmlPreview">—</span>
+      </div>
+    </div>
+
+    <div class="pset-section">
+      <div class="pset-section-title" data-i18n="set_ratio">สัดส่วนแพลตฟอร์ม (%)</div>
+      <div class="ratio-grid">
+        <div class="ratio-item">
+          <div class="ratio-header"><div class="ratio-dot" style="background:var(--sp)"></div><div class="ratio-name">Spotify</div></div>
+          <div class="range-row">
+            <div class="range-item"><div class="range-label">MIN %</div><input class="range-input" id="spMin" type="number" min="1" max="99"></div>
+            <div class="range-item"><div class="range-label">MAX %</div><input class="range-input" id="spMax" type="number" min="1" max="99"></div>
+          </div>
+        </div>
+        <div class="ratio-item">
+          <div class="ratio-header"><div class="ratio-dot" style="background:var(--am)"></div><div class="ratio-name">Apple Music</div></div>
+          <div class="range-row">
+            <div class="range-item"><div class="range-label">MIN %</div><input class="range-input" id="amMin" type="number" min="1" max="99"></div>
+            <div class="range-item"><div class="range-label">MAX %</div><input class="range-input" id="amMax" type="number" min="1" max="99"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pset-section">
+      <div class="pset-section-title" data-i18n="set_timeline">เปอร์เซ็นต์ช่วงเวลา (% ของยอดรวม 1 ปี)</div>
+      <div class="tl-grid" id="tlGrid"></div>
+    </div>
+
+    <div class="pset-section">
+      <div class="pset-section-title" data-i18n="set_rpm">RPM ต่อ 1,000 วิว (USD)</div>
+      <div class="rpm-grid">
+        <div class="rpm-item">
+          <div class="rpm-header"><div class="ratio-dot" style="background:var(--yt);margin-right:2px"></div><div class="rpm-name" style="color:var(--yt)">YouTube RPM</div></div>
+          <div class="rpm-inputs">
+            <div class="rpm-row"><span class="rpm-currency">USD</span><input class="rpm-input" id="ytRPM" type="number" min="0" step="0.01"></div>
+          </div>
+          <div class="rpm-note" data-i18n="rpm_note">รายได้ต่อ 1,000 วิว</div>
+        </div>
+        <div class="rpm-item">
+          <div class="rpm-header"><div class="ratio-dot" style="background:var(--sp);margin-right:2px"></div><div class="rpm-name" style="color:var(--sp)">Spotify RPM</div></div>
+          <div class="rpm-inputs">
+            <div class="rpm-row"><span class="rpm-currency">USD</span><input class="rpm-input" id="spRPM" type="number" min="0" step="0.001"></div>
+          </div>
+          <div class="rpm-note" data-i18n="rpm_note">รายได้ต่อ 1,000 วิว</div>
+        </div>
+        <div class="rpm-item">
+          <div class="rpm-header"><div class="ratio-dot" style="background:var(--am);margin-right:2px"></div><div class="rpm-name" style="color:var(--am)">Apple Music RPM</div></div>
+          <div class="rpm-inputs">
+            <div class="rpm-row"><span class="rpm-currency">USD</span><input class="rpm-input" id="amRPM" type="number" min="0" step="0.001"></div>
+          </div>
+          <div class="rpm-note" data-i18n="rpm_note">รายได้ต่อ 1,000 วิว</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pset-section">
+      <div class="pset-section-title" data-i18n="set_fx">อัตราแลกเปลี่ยน (1 USD =)</div>
+      <div class="fx-grid">
+        <div class="fx-item">
+          <div class="fx-header"><div class="fx-name">THB (฿)</div></div>
+          <div class="fx-row"><input class="rpm-input" id="fxTHB" type="number" min="0" step="0.01"></div>
+        </div>
+        <div class="fx-item">
+          <div class="fx-header"><div class="fx-name">LAK (₭)</div></div>
+          <div class="fx-row"><input class="rpm-input" id="fxLAK" type="number" min="0" step="10"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <button class="btn-reset-settings" id="btnResetSettings" data-i18n="btn_reset">รีเซ็ตค่าเริ่มต้น</button>
+      <button class="btn-save-settings" id="btnSaveSettings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span data-i18n="btn_save">บันทึก</span>
+      </button>
+      <span class="save-toast" id="saveToast" data-i18n="saved">✓ บันทึกแล้ว</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   DEFAULTS & CONFIG (อัปเดตเรตตามที่คุณขอแล้ว)
+   ════════════════════════════════════════ */
+const DEFAULTS = {
+  fmlM1: 4, fmlM2: 12, fmlM3: 2,
+  spMin: 60, spMax: 80,
+  amMin: 30, amMax: 50,
+  tl: {
+    "1min": [0.001, 0.005], "1hr": [0.05, 0.15],
+    "1day": [0.5, 1.5],     "1wk": [3.0, 6.0], // ปรับลดตามที่สั่งให้สมจริงขึ้น
+    "m1": [25, 35],         "m2": [45, 55],
+    "m3": [65, 75],         "m4": [75, 80],
+    "m5": [81, 85],         "m6": [85, 88],
+    "m7": [88, 91],         "m8": [91, 93],
+    "m9": [93, 95],         "m10": [95, 97],
+    "m11": [97, 99]
+  },
+  ytRPM: 2.00, spRPM: 3.00, amRPM: 7.00, // อัปเดต RPM เริ่มต้น
+  fxTHB: 35.0, fxLAK: 22000 // อัปเดตเรตค่าเงินเริ่มต้น
+};
+
+let CFG = JSON.parse(JSON.stringify(DEFAULTS));
+
+function loadSettings() {
+  try {
+    const saved = localStorage.getItem("streamsim_cfg");
+    if (saved) CFG = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), JSON.parse(saved));
+  } catch(e){}
+}
+
+function saveSettings() {
+  localStorage.setItem("streamsim_cfg", JSON.stringify(CFG));
+}
+
+/* ════════════════════════════════════════
+   i18n
+   ════════════════════════════════════════ */
+const TL_KEYS = ["1min","1hr","1day","1wk","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11"];
+const T = {
+  th: {
+    badge:"จำลองสถิติ",h1a:"Music Analytics",h1b:"จำลองยอดสตรีม",
+    subtitle:"ป้อนตัวเลขตั้งต้น YouTube ระบบจะจำลองยอดสตรีม 16 ช่วงเวลาใน 3 แพลตฟอร์ม",
+    input_label:"ตัวเลขตั้งต้น (YouTube Monthly Views)",input_placeholder:"เช่น 100,000",
+    btn_calc:"คำนวณ",btn_clear:"ล้าง",btn_settings:"ตั้งค่า",
+    hint_pre:"สูตร:",hint_suf:"· Enter เพื่อคำนวณ",
+    revenue_label:"รายได้โดยประมาณ (1 ปี)",
+    table_label:"ตารางละเอียด",tab_views:"ยอดวิว",tab_rev:"รายได้",
+    col_time:"ช่วงเวลา",empty_text:"กรอกตัวเลขแล้วกด คำนวณ เพื่อเริ่มจำลอง",
+    footer_note:"* ตัวเลขจำลองจากสถิติ ไม่ใช่ตัวเลขจริง มีการสุ่มในแต่ละรอบ และสามารถคัดลอกข้อความทุกจุดบนหน้าจอได้อิสระ",
+    settings_title:"ตั้งค่าสัญญาระบบ",
+    set_formula:"สูตรคำนวณ YouTube",fml_m1:"ตัวคูณที่ 1",fml_m2:"ตัวคูณที่ 2",fml_m3:"ตัวคูณที่ 3",
+    fml_preview_pre:"ตัวอย่าง: 100,000 → YouTube 1 ปี =",
+    set_ratio:"สัดส่วนแพลตฟอร์ม (%)",set_timeline:"เปอร์เซ็นต์สะสมตามช่วงเวลา (% ของ 1 ปี)",
+    set_rpm:"RPM ต่อ 1,000 วิว (USD)",rpm_note:"รายได้ต่อ 1,000 วิว",
+    set_fx:"อัตราแลกเปลี่ยน (1 USD =)",
+    btn_reset:"รีเซ็ตค่าเริ่มต้น",btn_save:"บันทึกตั้งค่า",saved:"✓ บันทึกสัญญาระบบแล้ว",
+steps:[
+  ["1min", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/alarm-clock_23f0.gif" class="ani-emoji">', "1 นาทีแรก"],
+  ["1hr",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/hourglass-not-done_23f3.gif" class="ani-emoji">', "1 ชั่วโมงแรก"],
+  ["1day", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/hourglass-done_231b.gif" class="ani-emoji">', "1 วันแรก"],
+  ["1wk",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/airplane_2708-fe0f.gif" class="ani-emoji">', "1 สัปดาห์แรก"],
+  ["m1",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/mirror-ball_1faa9.gif" class="ani-emoji">', "สิ้นเดือนที่ 1"],
+  ["m2",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/sparkles_2728.gif" class="ani-emoji">', "สิ้นเดือนที่ 2"],
+  ["m3",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/fire_1f525.gif" class="ani-emoji">', "สิ้นเดือนที่ 3 (พีค)"],
+  ["m4",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 4"],
+  ["m5",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 5"],
+  ["m6",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 6"],
+  ["m7",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 7"],
+  ["m8",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 8"],
+  ["m9",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 9"],
+  ["m10",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 10"],
+  ["m11",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "สิ้นเดือนที่ 11"],
+  ["year", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/trophy_1f3c6.gif" class="ani-emoji">', "สรุปยอด 1 ปีเต็ม"]
+]
+  },
+  lo: {
+    badge:"ຈຳລອງສະຖິຕິ",h1a:"Music Analytics",h1b:"ຈຳລອງຍອດສະຕຣີມ",
+    subtitle:"ໃສ່ຕົວເລກຕັ້ງຕົ້ນ YouTube ລະບົບຈະຈຳລອງ 16 ຊ່ວງເວລາໃນ 3 ແພລດຟອມ",
+    input_label:"ຕົວເລກຕັ້ງຕົ້ນ (YouTube Monthly Views)",input_placeholder:"ເຊັ່ນ 100,000",
+    btn_calc:"ຄຳນວນ",btn_clear:"ລ້າງ",btn_settings:"ຕັ້ງຄ່າ",
+    hint_pre:"ສູດ:",hint_suf:"· Enter ເພື່ອຄຳນວນ",
+    revenue_label:"ລາຍໄດ້ປະມານ (1 ປີ)",
+    table_label:"ຕາຕະລາງລາຍລະອຽດ",tab_views:"ຍອດວິວ",tab_rev:"ລາຍໄດ້",
+    col_time:"ຊ່ວງເວລາ",empty_text:"ກະລຸນາໃສ່ຕົວເລກແລ້ວຄລິກ ຄຳນວນ ເພື່ອເລີ່ມຈຳລອງ",
+    footer_note:"* ຕົວເລກຈຳລອງຈາກສະຖິຕິ ບໍ່ແມ່ນຕົວເລກຈິງ ມີການສຸ່ມໃນແຕ່ລະຮອບ",
+    settings_title:"ຕັ້ງຄ່າລະບົບ",
+    set_formula:"ສູດຄຳນວນ YouTube",fml_m1:"ຕົວຄູນທີ 1",fml_m2:"ຕົວຄູນທີ 2",fml_m3:"ຕົວຄູນທີ 3",
+    fml_preview_pre:"ຕົວຢ່າງ: 100,000 → YouTube 1 ປີ =",
+    set_ratio:"ສັດສ່ວນແພລດຟອມ (%)",set_timeline:"ເປີເຊັນແຕ່ລະຊ່ວງເວລາ (% ຂອງ 1 ປີ)",
+    set_rpm:"RPM ຕໍ່ 1,000 ວິວ (USD)",rpm_note:"ລາຍໄດ້ຕໍ່ 1,000 ວິວ",
+    set_fx:"ອັດຕາແລກປ່ຽນ (1 USD =)",
+    btn_reset:"ຣີເຊັດຄ່າເລີ່ມຕົ້ນ",btn_save:"ບັນທຶກ",saved:"✓ ບັນທຶກແລ້ວ",
+steps:[
+  ["1min", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/alarm-clock_23f0.gif" class="ani-emoji">', "1 ນາທີແລກ"],
+  ["1hr",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/hourglass-not-done_23f3.gif" class="ani-emoji">', "1 ຊົ່ວໂມງແລກ"],
+  ["1day", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/hourglass-done_231b.gif" class="ani-emoji">', "1 ມື້ແລກ"],
+  ["1wk",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/airplane_2708-fe0f.gif" class="ani-emoji">', "1 ອາທິດແລກ"],
+  ["m1",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/mirror-ball_1faa9.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 1"],
+  ["m2",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/sparkles_2728.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 2"],
+  ["m3",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/fire_1f525.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 3 (Peak)"],
+  ["m4",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 4"],
+  ["m5",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 5"],
+  ["m6",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 6"],
+  ["m7",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 7"],
+  ["m8",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 8"],
+  ["m9",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 9"],
+  ["m10",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 10"],
+  ["m11",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "ທ້າຍເດືອນທີ່ 11"],
+  ["year", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/trophy_1f3c6.gif" class="ani-emoji">', "ສະຫຼຸບຍອດ 1 ປີເຕັມ"]
+]
+  },
+  en: {
+    badge:"Statistical Simulation",h1a:"Music Analytics",h1b:"Streaming Simulator",
+    subtitle:"Enter starting YouTube views to project 16 timeline points across 3 major platforms.",
+    input_label:"Starting Base (YouTube Monthly Views)",input_placeholder:"e.g. 100,000",
+    btn_calc:"Calculate",btn_clear:"Clear",btn_settings:"Settings",
+    hint_pre:"Formula:",hint_suf:"· Press Enter to calculate",
+    revenue_label:"Estimated Annual Revenue (Year 1)",
+    table_label:"Detailed Timeline Breakdown",tab_views:"Streams",tab_rev:"Revenue",
+    col_time:"Timeline Node",empty_text:"Enter a number above and click Calculate to simulate projections.",
+    footer_note:"* Simulated projection data based on bell-curve weights with multi-platform relative scaling.",
+    settings_title:"System Preferences",
+    set_formula:"YouTube Multipliers",fml_m1:"Mult 1",fml_m2:"Mult 2",fml_m3:"Mult 3",
+    fml_preview_pre:"Example: 100,000 → Year 1 YT =",
+    set_ratio:"Platform Ratios (%)",set_timeline:"Cumulative Weight Distribution (% of Total Year)",
+    set_rpm:"RPM Rate per 1,000 Streams",rpm_note:"Revenue per 1k views",
+    set_fx:"Foreign Exchange Rates (1 USD =)",
+    btn_reset:"Reset Defaults",btn_save:"Save Configuration",saved:"✓ Settings stored successfully",
+steps:[
+  ["1min", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/alarm-clock_23f0.gif" class="ani-emoji">', "First 1 Minute"],
+  ["1hr",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/hourglass-not-done_23f3.gif" class="ani-emoji">', "First 1 Hour"],
+  ["1day", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/hourglass-done_231b.gif" class="ani-emoji">', "First 24 Hours"],
+  ["1wk",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/airplane_2708-fe0f.gif" class="ani-emoji">', "First 7 Days"],
+  ["m1",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/mirror-ball_1faa9.gif" class="ani-emoji">', "End of Month 1"],
+  ["m2",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/sparkles_2728.gif" class="ani-emoji">', "End of Month 2"],
+  ["m3",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/fire_1f525.gif" class="ani-emoji">', "End of Month 3 (Peak)"],
+  ["m4",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 4"],
+  ["m5",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 5"],
+  ["m6",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 6"],
+  ["m7",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 7"],
+  ["m8",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 8"],
+  ["m9",   '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 9"],
+  ["m10",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 10"],
+  ["m11",  '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/bar-chart_1f4ca.gif" class="ani-emoji">', "End of Month 11"],
+  ["year", '<img src="https://em-content.zobj.net/source/animated-noto-color-emoji/461/trophy_1f3c6.gif" class="ani-emoji">', "Full Year Cumulative"]
+]        
+  }
+};
+
+/* ════════════════════════════════════════
+   STATE
+   ════════════════════════════════════════ */
+let lang = "th";
+let curView = "views";
+let curCurrency = "USD";
+let lastData = null;
+
+/* ════════════════════════════════════════
+   UTILS
+   ════════════════════════════════════════ */
+const rnd = (a,b) => Math.random()*(b-a)+a;
+const fmt = v => Math.round(v).toLocaleString("en-US");
+
+const fmtMoney = (usd, cur) => {
+  const rates = {USD:1, THB:CFG.fxTHB, LAK:CFG.fxLAK};
+  const symbols = {USD:"$", THB:"฿", LAK:"₭"};
+  const val = usd * rates[cur];
+  if(cur==="LAK") return symbols[cur] + Math.round(val).toLocaleString("en-US");
+  return symbols[cur] + val.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+};
+
+const calcRevUSD = (views, rpm) => (views / 1000) * rpm;
+
+/* ════════════════════════════════════════
+   TIMELINE GENERATOR
+   ════════════════════════════════════════ */
+function genTimeline(total) {
+  const d = {}, tl = CFG.tl;
+  d["1min"] = Math.round(total * rnd(tl["1min"][0]/100, tl["1min"][1]/100));
+  d["1hr"] = Math.round(total * rnd(tl["1hr"][0]/100, tl["1hr"][1]/100));
+  
+  ["1day","1wk","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11"].forEach(k => {
+    d[k] = Math.round(total * rnd(tl[k][0]/100, tl[k][1]/100));
+  });
+  d["year"] = total;
+  return d;
+}
+
+/* ════════════════════════════════════════
+   APPLY LANGUAGE
+   ════════════════════════════════════════ */
+function applyLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  const t = T[l];
+  
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if(t[k] !== undefined) el.textContent = t[k];
+  });
+  
+  document.querySelectorAll("[data-ph-i18n]").forEach(el => {
+    const k = el.getAttribute("data-ph-i18n");
+    if(t[k] !== undefined) el.placeholder = t[k];
+  });
+  
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+  
+  buildTlGrid();
+  updateFormulaPreview();
+  if(lastData) {
+    updateRevCards();
+    renderTable();
+  } else {
+    renderEmpty();
+  }
+}
+
+/* ════════════════════════════════════════
+   INPUT HOOK
+   ════════════════════════════════════════ */
+const numInput = document.getElementById("numInput");
+numInput.addEventListener("input", () => {
+  const raw = numInput.value.replace(/,/g,"");
+  if(/^\d*$/.test(raw)) {
+    const cur = numInput.selectionStart, old = numInput.value.length;
+    numInput.value = raw === "" ? "" : parseInt(raw,10).toLocaleString("en-US");
+    const diff = numInput.value.length - old;
+    numInput.setSelectionRange(cur+diff, cur+diff);
+  }
+});
+numInput.addEventListener("keydown", e => { if(e.key === "Enter") calculate(); });
+
+/* ════════════════════════════════════════
+   DRAWER CONTROL & BIND DATA
+   ════════════════════════════════════════ */
+function populateSettings() {
+  document.getElementById("fmlM1").value = CFG.fmlM1;
+  document.getElementById("fmlM2").value = CFG.fmlM2;
+  document.getElementById("fmlM3").value = CFG.fmlM3;
+  document.getElementById("spMin").value = CFG.spMin;
+  document.getElementById("spMax").value = CFG.spMax;
+  document.getElementById("amMin").value = CFG.amMin;
+  document.getElementById("amMax").value = CFG.amMax;
+  document.getElementById("ytRPM").value = CFG.ytRPM;
+  document.getElementById("spRPM").value = CFG.spRPM;
+  document.getElementById("amRPM").value = CFG.amRPM;
+  document.getElementById("fxTHB").value = CFG.fxTHB;
+  document.getElementById("fxLAK").value = CFG.fxLAK;
+  updateFormulaPreview();
+}
+
+function collectSettings() {
+  CFG.fmlM1 = parseFloat(document.getElementById("fmlM1").value) || DEFAULTS.fmlM1;
+  CFG.fmlM2 = parseFloat(document.getElementById("fmlM2").value) || DEFAULTS.fmlM2;
+  CFG.fmlM3 = parseFloat(document.getElementById("fmlM3").value) || DEFAULTS.fmlM3;
+  CFG.spMin = parseFloat(document.getElementById("spMin").value) || DEFAULTS.spMin;
+  CFG.spMax = parseFloat(document.getElementById("spMax").value) || DEFAULTS.spMax;
+  CFG.amMin = parseFloat(document.getElementById("amMin").value) || DEFAULTS.amMin;
+  CFG.amMax = parseFloat(document.getElementById("amMax").value) || DEFAULTS.amMax;
+  CFG.ytRPM = parseFloat(document.getElementById("ytRPM").value) || DEFAULTS.ytRPM;
+  CFG.spRPM = parseFloat(document.getElementById("spRPM").value) || DEFAULTS.spRPM;
+  CFG.amRPM = parseFloat(document.getElementById("amRPM").value) || DEFAULTS.amRPM;
+  CFG.fxTHB = parseFloat(document.getElementById("fxTHB").value) || DEFAULTS.fxTHB;
+  CFG.fxLAK = parseFloat(document.getElementById("fxLAK").value) || DEFAULTS.fxLAK;
+  
+  TL_KEYS.forEach(k => {
+    const minVal = parseFloat(document.getElementById(`tl-${k}-min`).value);
+    const maxVal = parseFloat(document.getElementById(`tl-${k}-max`).value);
+    if(!isNaN(minVal) && !isNaN(maxVal)) {
+      CFG.tl[k] = [minVal, maxVal];
+    }
+  });
+}
+
+function updateFormulaPreview() {
+  const m1 = parseFloat(document.getElementById("fmlM1").value) || CFG.fmlM1;
+  const m2 = parseFloat(document.getElementById("fmlM2").value) || CFG.fmlM2;
+  const m3 = parseFloat(document.getElementById("fmlM3").value) || CFG.fmlM3;
+  
+  const total = 100000 * m1 * m2 * m3;
+  document.getElementById("fmlPreview").textContent = fmt(total);
+  document.getElementById("lblFormulaPreview").textContent = `Input × ${m1} × ${m2} × ${m3}`;
+}
+
+function buildTlGrid() {
+  const grid = document.getElementById("tlGrid");
+  grid.innerHTML = "";
+  const stepsMap = new Map(T[lang].steps.map(s => [s[0], s[2]]));
+  
+  TL_KEYS.forEach(k => {
+    const item = document.createElement("div");
+    item.className = "tl-item";
+    item.innerHTML = `
+      <div class="tl-name">${stepsMap.get(k) || k}</div>
+      <div class="tl-range">
+        <input class="tl-input" id="tl-${k}-min" type="number" min="0" max="100" step="0.001" value="${CFG.tl[k][0]}">
+        <input class="tl-input" id="tl-${k}-max" type="number" min="0" max="100" step="0.001" value="${CFG.tl[k][1]}">
+      </div>
+    `;
+    grid.appendChild(item);
+  });
+}
+
+["fmlM1", "fmlM2", "fmlM3"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateFormulaPreview);
+});
+
+/* ════════════════════════════════════════
+   CALCULATE CORE LOGIC
+   ════════════════════════════════════════ */
+function animVal(id, target) {
+  const el = document.getElementById(id);
+  let cur = 0;
+  const step = target / 25;
+  const timer = setInterval(() => {
+    cur += step;
+    if(cur >= target) {
+      clearInterval(timer);
+      el.textContent = fmt(target);
+    } else {
+      el.textContent = fmt(cur);
+    }
+  }, 16);
+}
+
+function calculate() {
+  const raw = parseFloat(numInput.value.replace(/,/g,""));
+  if(!raw || isNaN(raw)) {
+    numInput.classList.add("err-border","shake");
+    setTimeout(() => numInput.classList.remove("shake"), 300);
+    setTimeout(() => numInput.classList.remove("err-border"), 800);
+    return;
+  }
+  
+  const ytTotal = Math.round(raw * CFG.fmlM1 * CFG.fmlM2 * CFG.fmlM3);
+  const spRate = rnd(CFG.spMin/100, CFG.spMax/100);
+  const amRate = rnd(CFG.amMin/100, CFG.amMax/100);
+  
+  const spTotal = Math.round(ytTotal * spRate);
+  const amTotal = Math.round(ytTotal * amRate);
+  
+  animVal("yt-total", ytTotal);
+  animVal("sp-total", spTotal);
+  animVal("am-total", amTotal);
+  
+  document.getElementById("sp-ratio").textContent = Math.round(spRate*100) + "%";
+  document.getElementById("am-ratio").textContent = Math.round(amRate*100) + "%";
+  
+  const ytRev = calcRevUSD(ytTotal, CFG.ytRPM);
+  const spRev = calcRevUSD(spTotal, CFG.spRPM);
+  const amRev = calcRevUSD(amTotal, CFG.amRPM);
+  
+  lastData = {
+    ytTotal, spTotal, amTotal,
+    ytRev, spRev, amRev,
+    yt: genTimeline(ytTotal),
+    sp: genTimeline(spTotal),
+    am: genTimeline(amTotal)
+  };
+  
+  updateRevCards();
+  renderTable();
+}
+
+function updateRevCards() {
+  if(!lastData) return;
+  const cur = curCurrency;
+  
+  const ytValEl = document.getElementById("yt-rev");
+  const spValEl = document.getElementById("sp-rev");
+  const amValEl = document.getElementById("am-rev");
+  
+  ytValEl.textContent = fmtMoney(lastData.ytRev, cur);
+  spValEl.textContent = fmtMoney(lastData.spRev, cur);
+  amValEl.textContent = fmtMoney(lastData.amRev, cur);
+  
+  document.getElementById("yt-rev-label").textContent = `$${CFG.ytRPM.toFixed(2)} / 1K views`;
+  document.getElementById("sp-rev-label").textContent = `$${CFG.spRPM.toFixed(2)} / 1K views`;
+  document.getElementById("am-rev-label").textContent = `$${CFG.amRPM.toFixed(2)} / 1K views`;
+}
+
+function clearAll() {
+  numInput.value = "";
+  lastData = null;
+  document.getElementById("yt-total").textContent = "—";
+  document.getElementById("sp-total").textContent = "—";
+  document.getElementById("am-total").textContent = "—";
+  document.getElementById("sp-ratio").textContent = "—";
+  document.getElementById("am-ratio").textContent = "—";
+  document.getElementById("yt-rev").textContent = "—";
+  document.getElementById("sp-rev").textContent = "—";
+  document.getElementById("am-rev").textContent = "—";
+  document.getElementById("yt-rev-label").textContent = "—";
+  document.getElementById("sp-rev-label").textContent = "—";
+  document.getElementById("am-rev-label").textContent = "—";
+  renderEmpty();
+}
+
+/* ════════════════════════════════════════
+   RENDER DATA ACTIONS
+   ════════════════════════════════════════ */
+function renderTable() {
+  if(!lastData) { renderEmpty(); return; }
+  const body = document.getElementById("tableBody");
+  const head = document.getElementById("tableHead");
+  const steps = T[lang].steps;
+  const t = T[lang];
+  const isRev = curView === "revenue";
+  const mode = isRev ? "rev-mode" : "view-mode";
+  
+  head.className = "table-head " + mode;
+  const cur = curCurrency;
+  
+  head.innerHTML = `
+    <div class="th" data-i18n="col_time">${t.col_time}</div>
+    <div class="th yt">YouTube${isRev ? " (" + cur + ")" : ""}</div>
+    <div class="th sp">Spotify${isRev ? " (" + cur + ")" : ""}</div>
+    <div class="th am">Apple Music${isRev ? " (" + cur + ")" : ""}</div>
+  `;
+  
+  body.innerHTML = "";
+  
+  steps.forEach(([key, icon, label], i) => {
+    const row = document.createElement("div");
+    row.className = "t-row " + mode + (key === "m3" ? " peak" : "") + (key === "year" ? " year-row" : "");
+    
+    let ytVal, spVal, amVal;
+    
+    if(isRev) {
+      const ytFrac = key === "year" ? 1 : (lastData.yt[key] || 0) / lastData.ytTotal;
+      const spFrac = key === "year" ? 1 : (lastData.sp[key] || 0) / lastData.spTotal;
+      const amFrac = key === "year" ? 1 : (lastData.am[key] || 0) / lastData.amTotal;
+      
+      ytVal = fmtMoney(lastData.ytRev * ytFrac, cur);
+      spVal = fmtMoney(lastData.spRev * spFrac, cur);
+      amVal = fmtMoney(lastData.amRev * amFrac, cur);
+    } else {
+      ytVal = fmt(lastData.yt[key] || 0);
+      spVal = fmt(lastData.sp[key] || 0);
+      amVal = fmt(lastData.am[key] || 0);
+    }
+    
+    row.innerHTML = `
+      <div class="row-label"><div class="row-icon">${icon}</div>${label}</div>
+      <div class="row-val yt loaded anim" style="animation-delay:${i * 15}ms">${ytVal}</div>
+      <div class="row-val sp loaded anim" style="animation-delay:${i * 15 + 5}ms">${spVal}</div>
+      <div class="row-val am loaded anim" style="animation-delay:${i * 15 + 10}ms">${amVal}</div>
+    `;
+    body.appendChild(row);
+  });
+}
+
+function renderEmpty() {
+  const t = T[lang];
+  document.getElementById("tableBody").innerHTML = `
+    <div class="empty">
+      <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <p data-i18n="empty_text">${t.empty_text}</p>
+    </div>
+  `;
+}
+
+/* ════════════════════════════════════════
+   DOM EVENT LISTENERS BINDING
+   ════════════════════════════════════════ */
+const overlay = document.getElementById("panelOverlay");
+
+document.getElementById("btnOpenSettings").addEventListener("click", () => {
+  populateSettings();
+  overlay.classList.add("open");
+});
+
+document.getElementById("btnCloseSettings").addEventListener("click", () => {
+  overlay.classList.remove("open");
+});
+
+overlay.addEventListener("click", e => {
+  if(e.target === overlay) overlay.classList.remove("open");
+});
+
+document.getElementById("btnSaveSettings").addEventListener("click", () => {
+  collectSettings();
+  saveSettings();
+  updateFormulaPreview();
+  if(lastData) {
+    updateRevCards();
+    calculate(); 
+  }
+  
+  const toast = document.getElementById("saveToast");
+  toast.style.opacity = "1";
+  setTimeout(() => toast.style.opacity = "0", 2000);
+});
+
+document.getElementById("btnResetSettings").addEventListener("click", () => {
+  CFG = JSON.parse(JSON.stringify(DEFAULTS));
+  populateSettings();
+  buildTlGrid();
+});
+
+document.getElementById("btnCalc").addEventListener("click", calculate);
+document.getElementById("btnClear").addEventListener("click", clearAll);
+
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+document.querySelectorAll(".vtab").forEach(b => b.addEventListener("click", () => {
+  curView = b.dataset.view;
+  document.querySelectorAll(".vtab").forEach(t => t.classList.toggle("active", t === b));
+  renderTable();
+}));
+
+document.querySelectorAll(".ctab").forEach(b => b.addEventListener("click", () => {
+  curCurrency = b.dataset.cur;
+  document.querySelectorAll(".ctab").forEach(t => t.classList.toggle("active", t === b));
+  if(lastData) {
+    updateRevCards();
+    if(curView === "revenue") renderTable();
+  }
+}));
+
+/* ════════════════════════════════════════
+   INIT RUNTIME
+   ════════════════════════════════════════ */
+loadSettings();
+applyLang("th");
+</script>
+</body>
+</html>
